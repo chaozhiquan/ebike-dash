@@ -4,6 +4,7 @@ set -e
 cd "$(dirname "$0")"
 
 SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+swift build -c release --sdk "$SDK" --triple arm64-apple-ios16.0
 BIN_DIR=$(swift build -c release --sdk "$SDK" --triple arm64-apple-ios16.0 --show-bin-path)
 echo "bin dir: $BIN_DIR"
 
